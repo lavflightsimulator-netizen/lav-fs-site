@@ -1,0 +1,8 @@
+{
+  "name": "LAV Flight Simulator",
+  "short_name": "LFS",
+  "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }],
+  "theme_color": "#14141b",
+  "background_color": "#14141b",
+  "display": "browser"
+}

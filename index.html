@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAV Flight Simulator: free flight simulator for Windows</title>
+<meta name="description" content="A free flight simulator for Windows: 21 aircraft, dogfights with wingmen, two campaigns, a 25-lesson flight school and clickable cockpits. Runs on integrated graphics.">
+<meta name="theme-color" content="#14141b">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<!-- SITE URL: replace https://lavimanor.github.io/lav-flight-simulator-site/ below (og:url, og:image, twitter:image) with your real site address. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LAV Flight Simulator">
+<meta property="og:title" content="LAV Flight Simulator: free flight simulator for Windows">
+<meta property="og:description" content="21 aircraft, dogfights with wingmen, two campaigns and a flight school with a spoken instructor. Free, no account.">
+<meta property="og:url" content="https://lavimanor.github.io/lav-flight-simulator-site/">
+<meta property="og:image" content="https://lavimanor.github.io/lav-flight-simulator-site/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An F-22 Raptor flying low over hills at dusk in LAV Flight Simulator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LAV Flight Simulator: free flight simulator for Windows">
+<meta name="twitter:description" content="21 aircraft, dogfights with wingmen, two campaigns and a flight school with a spoken instructor. Free, no account.">
+<meta name="twitter:image" content="https://lavimanor.github.io/lav-flight-simulator-site/og-image.jpg">
+<meta name="twitter:image:alt" content="An F-22 Raptor flying low over hills at dusk in LAV Flight Simulator">
+<link rel="preload" href="fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <picture class="hero-img">
+    <source type="image/webp" srcset="img/hero-640.webp 640w, img/hero-960.webp 960w, img/hero-1600.webp 1600w" sizes="100vw">
+    <img src="img/hero-1600.jpg" width="1600" height="900" fetchpriority="high"
+         alt="An F-22 Raptor in grey camouflage flies level over dark hills, the sky behind it fading from blue to pink at dusk.">
+  </picture>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="./"><img src="img/wordmark-128.webp" srcset="img/wordmark-128.webp 1x, img/wordmark-256.webp 2x" width="257" height="128" alt="LAV Flight Simulator home"></a>
+    <ul class="nav-links" role="list">
+      <li><a href="#aircraft">Aircraft</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#specs">Requirements</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a class="btn" href="#download">Download</a></li>
+    </ul>
+  </nav>
+  <div class="hero-body">
+    <p class="eyebrow amber" style="margin:0">Free flight simulator for Windows</p>
+    <h1>Fly it. Fight in it.<br>Land it at dusk.</h1>
+    <p class="hero-lede">Twenty-one aircraft, from a Piper trainer to the F-22. Dogfights with wingmen, two campaigns, a flight school with a spoken instructor, and clickable cockpits. Runs on ten-year-old integrated graphics.</p>
+    <div id="download" class="download">
+      <!-- ============================================================
+           DOWNLOAD URL: the one place to change it.
+           Replace the href below with the zip's GitHub Releases link,
+           e.g. https://github.com/lavimanor/lav-flight-simulator-site/releases/download/v1.0.0/LFS-1.0.0-Test-Build.zip
+           ============================================================ -->
+      <a class="btn btn-lg" id="download-link" href="https://github.com/lavimanor/lav-flight-simulator-site/releases/download/v1.0.0/LFS-1.0.0-Test-Build.zip">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>
+        Download for Windows</a>
+      <p class="dl-meta" style="margin:0">Version 1.0.0 · 264.5 MB zip<br>Windows 10 / 11, 64-bit · free, no account</p>
+    </div>
+    <p class="hash">SHA-256 of LFS-1.0.0-Test-Build.zip
+      <code>ec0023e5872fd474747ecd3472ab95a151a10d1159e1b01c113dbc9f2194f4ab</code></p>
+  </div>
+</header>
+
+<main id="main">
+<section class="stats" aria-label="The game in numbers">
+  <dl>
+    <div><dt>aircraft to fly</dt><dd>21</dd></div>
+    <div><dt>campaign missions</dt><dd>2 × 10</dd></div>
+    <div><dt>flight school lessons</dt><dd>25</dd></div>
+    <div><dt>achievements</dt><dd>74</dd></div>
+  </dl>
+</section>
+
+<section id="features" class="wrap section first" aria-labelledby="features-h">
+  <p class="eyebrow" style="margin:0">What's in it</p>
+  <h2 class="h2" id="features-h">Everything from first solo to four-ship fight</h2>
+  <ul class="features" role="list">
+    <li class="card">
+      <img src="img/pa28_cockpit-800.webp" srcset="img/pa28_cockpit-480.webp 480w, img/pa28_cockpit-800.webp 800w, img/pa28_cockpit-1200.webp 1200w" sizes="(max-width: 760px) 90vw, 380px" width="800" height="450" loading="lazy" alt="The Piper PA-28's instrument panel and windscreen at first light, a pink horizon ahead.">
+      <div class="card-body"><h3>Flight school</h3><p>25 lessons, from a first flight in the Piper to dogfights from the perch, with an instructor who talks you through it.</p></div>
+    </li>
+    <li class="card">
+      <img src="img/su57_winter-800.webp" srcset="img/su57_winter-480.webp 480w, img/su57_winter-800.webp 800w, img/su57_winter-1200.webp 1200w" sizes="(max-width: 760px) 90vw, 380px" width="800" height="450" loading="lazy" alt="A pair of Su-57 fighters flying low over snow-covered hills.">
+      <div class="card-body"><h3>Dogfights</h3><p>Up to four against four. Order your wingmen, work the radar, dodge missiles with flares and jamming.</p></div>
+    </li>
+    <li class="card">
+      <img src="img/a10_gun-800.webp" srcset="img/a10_gun-480.webp 480w, img/a10_gun-800.webp 800w, img/a10_gun-1200.webp 1200w" sizes="(max-width: 760px) 90vw, 380px" width="800" height="450" loading="lazy" alt="An A-10 firing its cannon on a gun run over green valleys.">
+      <div class="card-body"><h3>Two campaigns</h3><p>Valley War and Backfire: ten missions a side, escorting bombers in and fighting your way home.</p></div>
+    </li>
+    <li class="card">
+      <img src="img/f18_storm-800.webp" srcset="img/f18_storm-480.webp 480w, img/f18_storm-800.webp 800w, img/f18_storm-1200.webp 1200w" sizes="(max-width: 760px) 90vw, 380px" width="800" height="450" loading="lazy" alt="An F/A-18 flying through rain with a lightning bolt striking behind it.">
+      <div class="card-body"><h3>Weather and seasons</h3><p>Clear mornings, winter snow, night flying and thunderstorms with lightning you can fly through.</p></div>
+    </li>
+    <li class="card">
+      <img src="img/a320_golden-800.webp" srcset="img/a320_golden-480.webp 480w, img/a320_golden-800.webp 800w, img/a320_golden-1200.webp 1200w" sizes="(max-width: 760px) 90vw, 380px" width="800" height="450" loading="lazy" alt="An Airbus A320 in golden evening light, cruising over hills and lakes.">
+      <div class="card-body"><h3>Airliners too</h3><p>The A320 and A350 with airport traffic, an ILS to fly, and Concorde for when the A320 feels slow.</p></div>
+    </li>
+    <li class="card">
+      <img src="img/f35_cockpit-800.webp" srcset="img/f35_cockpit-480.webp 480w, img/f35_cockpit-800.webp 800w, img/f35_cockpit-1200.webp 1200w" sizes="(max-width: 760px) 90vw, 380px" width="800" height="450" loading="lazy" alt="The F-35's cockpit: a wide touchscreen display under the head-up display, dusk outside.">
+      <div class="card-body"><h3>Cockpits you can click</h3><p>Cold-start the F-22 and F-35 switch by switch, or flip the Piper's master and go.</p></div>
+    </li>
+  </ul>
+</section>
+
+<section id="aircraft" class="wrap section" aria-labelledby="aircraft-h">
+  <div class="section-head">
+    <div><p class="eyebrow" style="margin:0">The hangar</p><h2 class="h2" id="aircraft-h">21 aircraft, each with its own flight model</h2></div>
+    <a class="see-all" href="aircraft.html">See all 21 <span aria-hidden="true">→</span></a>
+  </div>
+  <ul class="hangar" role="list">
+    <li class="plane"><img src="img/aircraft/f22.webp" width="480" height="173" loading="lazy" alt="F-22 Raptor"><div class="name">F-22 Raptor</div><div class="role">Stealth fighter · full cockpit</div></li>
+    <li class="plane"><img src="img/aircraft/f35.webp" width="480" height="182" loading="lazy" alt="F-35 Lightning II"><div class="name">F-35A and F-35B</div><div class="role">Hovers and lands vertically</div></li>
+    <li class="plane"><img src="img/aircraft/su57.webp" width="480" height="166" loading="lazy" alt="Su-57"><div class="name">Su-57</div><div class="role">Stealth fighter</div></li>
+    <li class="plane"><img src="img/aircraft/a320.webp" width="480" height="197" loading="lazy" alt="Airbus A320"><div class="name">Airbus A320</div><div class="role">Narrow-body airliner</div></li>
+    <li class="plane"><img src="img/aircraft/pa28.webp" width="480" height="194" loading="lazy" alt="Piper PA-28"><div class="name">Piper PA-28</div><div class="role">Trainer · flight school</div></li>
+    <li class="plane"><img src="img/aircraft/a10.webp" width="480" height="160" loading="lazy" alt="A-10C Thunderbolt II"><div class="name">A-10C Thunderbolt II</div><div class="role">Ground attack</div></li>
+    <li class="plane"><img src="img/aircraft/b1.webp" width="480" height="154" loading="lazy" alt="B-1B Lancer"><div class="name">B-1B Lancer</div><div class="role">Swing-wing bomber</div></li>
+    <li class="plane"><img src="img/aircraft/tu22.webp" width="480" height="189" loading="lazy" alt="Tu-22M3"><div class="name">Tu-22M3</div><div class="role">Swing-wing bomber</div></li>
+  </ul>
+</section>
+
+<section id="specs" class="wrap section" aria-labelledby="specs-h">
+  <p class="eyebrow" style="margin:0">Will it run?</p>
+  <h2 class="h2" id="specs-h" style="margin-bottom:8px">System requirements</h2>
+  <p class="lede" style="margin:0 0 28px">Measured on an Intel HD Graphics 4600 at 1080p: 82–127 fps on Low and 58–89 fps on High.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="System requirements table, scrolls sideways on small screens">
+  <table class="t">
+    <thead><tr><th scope="col"><span class="sr-only">Part</span></th><th scope="col">Minimum</th><th scope="col" class="rec">Recommended</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">System</th><td>Windows 10, 64-bit</td><td class="rec">Windows 10 or 11, 64-bit</td></tr>
+      <tr><th scope="row">Processor</th><td>Dual-core, Core i3 / AMD A6</td><td class="rec">Quad-core, Core i5-4570 / Ryzen 3 1200</td></tr>
+      <tr><th scope="row">Memory</th><td>4 GB RAM</td><td class="rec">8 GB RAM</td></tr>
+      <tr><th scope="row">Graphics</th><td>Intel HD 4400 / GT 640 / HD 7570</td><td class="rec">GTX 750 Ti / RX 550 / Iris Xe</td></tr>
+      <tr><th scope="row">Video memory</th><td>1 GB, shared or dedicated</td><td class="rec">2 GB</td></tr>
+      <tr><th scope="row">Graphics API</th><td>OpenGL 3.3</td><td class="rec">OpenGL 3.3 or newer</td></tr>
+      <tr><th scope="row">Storage</th><td>1 GB</td><td class="rec">1 GB</td></tr>
+      <tr><th scope="row">Controls</th><td>Keyboard and mouse</td><td class="rec">Joystick or gamepad</td></tr>
+      <tr><th scope="row">Plays at</th><td>Low, 720p, 30+ fps</td><td class="rec">High, 1080p, 60 fps</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <a class="pdf-link" href="lfs-system-requirements.pdf">Full spec sheet (PDF, 410 KB)</a>
+</section>
+
+<section id="faq" class="wrap section" aria-labelledby="faq-h">
+  <h2 class="sr-only" id="faq-h">Questions</h2>
+  <div class="faq">
+    <div><h3>Is it really free?</h3><p>Yes. No account, no ads, nothing to buy.</p></div>
+    <div><h3>Windows says it "protected my PC"</h3><p>The game isn't code-signed yet. Click More info, then Run anyway.</p></div>
+    <div><h3>Found a bug?</h3><p>Run "Make a bug report" in the game folder, then <a href="bugs.html">send it to us here</a>.</p></div>
+    <div><h3>How do I install it?</h3><p>Unzip the whole folder somewhere you can write to, like Desktop or Documents (not Program Files), then run LFS.exe. Keep the assets folder next to it.</p></div>
+    <div><h3>Is the download the real one?</h3><p>In PowerShell, run <code>Get-FileHash LFS-1.0.0-Test-Build.zip</code> and compare the result with the SHA-256 at the top of this page.</p></div>
+    <div><h3>Does it need a joystick?</h3><p>No. Keyboard and mouse work for everything; a joystick or gamepad is nicer for dogfights.</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>LAV Flight Simulator · LAV Studio<br>Aircraft models by their authors under CC BY 4.0, listed in the <a href="credits.html">credits</a>.</p>
+    <nav aria-label="Footer"><ul>
+      <li><a href="https://www.youtube.com/@LAVFlightSimulator" rel="noopener">YouTube</a></li>
+      <li><a href="aircraft.html">Aircraft</a></li>
+      <li><a href="credits.html">Credits</a></li>
+      <li><a href="bugs.html">Report a bug</a></li>
+    </ul></nav>
+  </div>
+</footer>
+</body>
+</html>

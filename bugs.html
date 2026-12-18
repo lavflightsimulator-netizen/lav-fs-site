@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a bug · LAV Flight Simulator</title>
+<meta name="description" content="Report a bug in LAV Flight Simulator 1.0.0: make the bug-report zip in ten seconds and send it here. No account needed.">
+<meta name="theme-color" content="#14141b">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LAV Flight Simulator">
+<meta property="og:title" content="Report a bug · LAV Flight Simulator">
+<meta property="og:description" content="Something broke, looked wrong or felt off? Send the bug-report zip here. No account needed.">
+<meta property="og:url" content="https://lavimanor.github.io/lav-flight-simulator-site/bugs.html">
+<meta property="og:image" content="https://lavimanor.github.io/lav-flight-simulator-site/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An F-22 Raptor flying low over hills at dusk in LAV Flight Simulator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lavimanor.github.io/lav-flight-simulator-site/og-image.jpg">
+<link rel="preload" href="fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script src="js/bugs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html"><img src="img/wordmark-128.webp" srcset="img/wordmark-128.webp 1x, img/wordmark-256.webp 2x" width="257" height="128" alt="LAV Flight Simulator home"></a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#known">Known issues</a></li>
+      <li><a class="btn" href="index.html#download">Download</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+<div class="wrap page-head">
+  <p class="eyebrow amber" style="margin:0">Version 1.0.0</p>
+  <h1>Report a bug</h1>
+  <p>Something broke, looked wrong or felt off? Tell us here. Every report is read, and the bug-report zip makes most of them fixable on the first try.</p>
+</div>
+
+<div class="wrap bug-layout">
+
+<!-- ================================================================
+     FORM ENDPOINT: the one place to change it.
+     Replace the action below with your form service's address,
+     e.g. https://formsubmit.co/YOUR-RANDOM-STRING (see README.md).
+     Also set the _next value to your live thanks.html address.
+     ================================================================ -->
+<form class="bug-form" id="bug-form" method="POST" enctype="multipart/form-data"
+      action="https://formsubmit.co/REPLACE-WITH-YOUR-FORM-ID">
+  <input type="hidden" name="_subject" value="LFS 1.0.0 bug report">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" value="https://lavimanor.github.io/lav-flight-simulator-site/thanks.html">
+  <input type="hidden" name="version" value="1.0.0">
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+  <fieldset>
+    <legend>What kind of problem?</legend>
+    <div class="pills">
+      <label class="pill"><input type="radio" name="kind" value="Crashed or froze" checked>The game crashed or froze</label>
+      <label class="pill"><input type="radio" name="kind" value="Doesn't work">Something doesn't work</label>
+      <label class="pill"><input type="radio" name="kind" value="Looks wrong">It looks wrong</label>
+      <label class="pill"><input type="radio" name="kind" value="Flies wrong">It flies wrong</label>
+      <label class="pill"><input type="radio" name="kind" value="Runs slowly">It runs slowly</label>
+    </div>
+  </fieldset>
+
+  <div>
+    <label class="lbl" for="sum">One line about it <span class="req" aria-hidden="true">*</span></label>
+    <input id="sum" name="summary" class="f" type="text" required maxlength="160" placeholder="e.g. F-35B drops when I come out of the hover">
+  </div>
+
+  <div class="grid3">
+    <div><label class="lbl" for="ac">Aircraft</label>
+      <select id="ac" name="aircraft" class="f">
+        <option>Not about one aircraft</option>
+        <option>F-22 Raptor</option><option>F-35A</option><option>F-35B</option><option>F-16</option><option>F/A-18</option>
+        <option>Su-57</option><option>Su-35</option><option>Su-25</option><option>J-10</option><option>J-20</option><option>J-35</option>
+        <option>A-10C</option><option>B-1B</option><option>B-52</option><option>Tu-22M3</option><option>Tu-160</option><option>SR-71</option>
+        <option>Concorde</option><option>A320</option><option>A350</option><option>Piper PA-28</option>
+      </select></div>
+    <div><label class="lbl" for="where">Where in the game</label>
+      <select id="where" name="where" class="f">
+        <option>Free flight</option><option>Flight school</option><option>Campaign</option><option>Challenge</option>
+        <option>Dogfight</option><option>Menus or settings</option><option>Starting the game</option>
+      </select></div>
+    <div><label class="lbl" for="often">How often</label>
+      <select id="often" name="how_often" class="f">
+        <option>Every time</option><option>Sometimes</option><option>Once</option>
+      </select></div>
+  </div>
+
+  <div>
+    <label class="lbl" for="what" style="margin-bottom:4px">What happened, and what did you expect? <span class="req" aria-hidden="true">*</span></label>
+    <p class="hint" id="what-hint" style="margin:0 0 8px">The keys you pressed just before it helps most.</p>
+    <textarea id="what" name="details" class="f" rows="5" required aria-describedby="what-hint"></textarea>
+  </div>
+
+  <div>
+    <p class="lbl" id="zip-label" style="margin:0 0 8px">Your bug-report zip</p>
+    <div class="drop" id="drop">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a9b8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m6 9 6-6 6 6"/><path d="M4 20h16"/></svg>
+      <span id="drop-text"><span class="choose">Choose the zip</span> or drop it here</span>
+      <span class="small" id="zip-hint">LFS-bug-report-….zip · up to 10 MB · a screenshot works too</span>
+      <input id="zip" name="attachment" type="file" accept=".zip,.png,.jpg,.jpeg" aria-labelledby="zip-label" aria-describedby="zip-hint">
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div><label class="lbl" for="nick">Nickname <span class="opt">(optional)</span></label><input id="nick" name="nickname" class="f" type="text" autocomplete="nickname" maxlength="60"></div>
+    <div><label class="lbl" for="mail">Email <span class="opt">(optional)</span></label><input id="mail" name="email" class="f" type="email" autocomplete="email" aria-describedby="mail-hint">
+      <p class="hint after" id="mail-hint">Only used to ask you a follow-up question.</p></div>
+  </div>
+
+  <p class="form-msg err" id="form-msg" role="alert" hidden></p>
+
+  <div class="send-row">
+    <button type="submit" class="btn">Send report</button>
+    <span class="note">No account needed.</span>
+  </div>
+</form>
+
+<aside class="bug-side" aria-label="Help">
+  <section class="panel" aria-labelledby="zip-h">
+    <h2 id="zip-h">Make the zip in 10 seconds</h2>
+    <ol class="steps">
+      <li><span>Close the game, right after the bug, before playing again.</span></li>
+      <li><span>In the game folder, double-click <b>Make a bug report</b>.</span></li>
+      <li><span>A zip appears on your Desktop. Attach it here.</span></li>
+    </ol>
+    <p class="fine">It holds the game's log, your settings, your PC's parts list and any F12 screenshots from today. Nothing else, and nothing is sent until you attach it.</p>
+  </section>
+  <section class="panel" id="known" aria-labelledby="known-h">
+    <h2 id="known-h" style="margin-bottom:6px">Known issues</h2>
+    <p class="fine" style="margin:0 0 16px;font-size:15px">Already on the list, no need to report.</p>
+    <ul class="known">
+      <li>The B-52 uses a stand-in airframe for now.</li>
+      <li>The first start can take a minute while your antivirus scans the game.</li>
+      <li>The first-time tip on the main menu can cover the aircraft.</li>
+      <li class="info">"Windows protected your PC" is not a bug: the game isn't code-signed yet. Choose More info, then Run anyway.</li>
+    </ul>
+  </section>
+</aside>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>LAV Flight Simulator · LAV Studio</p>
+    <nav aria-label="Footer"><ul>
+      <li><a href="https://www.youtube.com/@LAVFlightSimulator" rel="noopener">YouTube</a></li>
+      <li><a href="credits.html">Credits</a></li>
+      <li><a href="index.html">Home</a></li>
+    </ul></nav>
+  </div>
+</footer>
+</body>
+</html>
