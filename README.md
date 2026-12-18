@@ -7,7 +7,7 @@ third-party calls (the fonts are served from `fonts/`). It follows design direct
 | Page | What it is |
 | --- | --- |
 | `index.html` | Home: hero and Download button, stats, features, hangar, system requirements, FAQ |
-| `aircraft.html` | All 21 aircraft, grouped, with the six clickable cockpits marked |
+| `aircraft.html` | All 21 aircraft, grouped, with the four clickable cockpits and two cockpit views marked |
 | `bugs.html` | Bug report form, "make the zip" steps, known issues |
 | `credits.html` | Model, software and font credits, generated from the game's `CREDITS.md` |
 | `thanks.html` | Where the bug form lands after sending |

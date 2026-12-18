@@ -82,15 +82,16 @@ FOOT = '''<footer class="foot">
 '''
 
 # ---------------------------------------------------------------- aircraft
-# id, name (aircraft.json displayName), what it is, clickable cockpit, stand-in airframe
+# id, name (aircraft.json displayName), what it is, cockpit, stand-in airframe
+# cockpit: 'click' = clickable cockpit, 'view' = cockpit view and HUD only, False = none
 GROUPS = [
     ('Fighters', [
         ('f16', 'F-16C Fighting Falcon', 'Multirole fighter', False, False),
         ('f18', 'F/A-18E Super Hornet', 'Carrier-based multirole fighter', False, False),
-        ('f22', 'F-22A Raptor', 'Stealth air-superiority fighter', True, False),
-        ('f35', 'F-35A Lightning II', 'Stealth multirole fighter', True, False),
-        ('f35b', 'F-35B Lightning II', 'Hovers and lands vertically', True, False),
-        ('j10', 'J-10C Vigorous Dragon', 'Delta-canard multirole fighter', True, False),
+        ('f22', 'F-22A Raptor', 'Stealth air-superiority fighter', 'click', False),
+        ('f35', 'F-35A Lightning II', 'Stealth multirole fighter', 'click', False),
+        ('f35b', 'F-35B Lightning II', 'Hovers and lands vertically', 'click', False),
+        ('j10', 'J-10C Vigorous Dragon', 'Delta-canard multirole fighter', 'view', False),
         ('j20', 'J-20A Mighty Dragon', 'Stealth heavy fighter', False, False),
         ('j35', 'J-35A', 'Stealth fighter', False, False),
         ('su35', 'Su-35S Flanker-E', 'Thrust-vectoring air-superiority fighter', False, False),
@@ -98,7 +99,7 @@ GROUPS = [
     ]),
     ('Attack', [
         ('a10', 'A-10C Thunderbolt II', 'Ground attack, built around a 30 mm cannon', False, False),
-        ('su25', 'Su-25SM Frogfoot', 'Armoured ground attack', True, False),
+        ('su25', 'Su-25SM Frogfoot', 'Armoured ground attack', 'view', False),
     ]),
     ('Bombers', [
         ('b1', 'B-1B Lancer', 'Swing-wing bomber', False, False),
@@ -112,7 +113,7 @@ GROUPS = [
         ('concorde', 'Concorde', 'Supersonic airliner', False, False),
     ]),
     ('Trainer', [
-        ('pa28', 'Piper PA-28-181 Archer II', 'Four-seat trainer, the flight school aeroplane', True, False),
+        ('pa28', 'Piper PA-28-181 Archer II', 'Four-seat trainer, the flight school aeroplane', 'click', False),
     ]),
     ('Special', [
         ('sr71', 'SR-71A Blackbird', 'Mach 3 reconnaissance', False, False),
@@ -133,7 +134,10 @@ def logo_size(aid):
 def aircraft_page():
     total = sum(len(g[1]) for g in GROUPS)
     assert total == 21, total
-    cockpits = sum(1 for g in GROUPS for a in g[1] if a[3])
+    words = {2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six'}
+    clickable = [a for g in GROUPS for a in g[1] if a[3] == 'click']
+    views = [a for g in GROUPS for a in g[1] if a[3] == 'view']
+    view_names = ' and the '.join(a[1].split()[0] for a in views)
     out = [head('All 21 aircraft · LAV Flight Simulator',
                 'Every aircraft in LAV Flight Simulator: fighters, attack jets, bombers, airliners, a trainer and the SR-71, each with its own flight model.',
                 'aircraft.html'), topbar('aircraft.html')]
@@ -141,7 +145,7 @@ def aircraft_page():
 <div class="wrap page-head">
   <p class="eyebrow amber" style="margin:0">The hangar</p>
   <h1>All 21 aircraft</h1>
-  <p>Each one has its own flight model. {cockpits} have a cockpit you can click, switch by switch; the rest fly from the head-up display and the instruments.</p>
+  <p>Each one has its own flight model. {words.get(len(clickable), len(clickable))} have a cockpit you can click, switch by switch, and the {view_names} have a cockpit view with a head-up display.</p>
 </div>
 <div class="wrap" style="padding-bottom:96px">
 ''')
@@ -154,8 +158,10 @@ def aircraft_page():
             w, h = logo_size(aid)
             alt = name + (' (stand-in airframe: a placeholder shape)' if standin else '')
             badges = ''
-            if cockpit:
+            if cockpit == 'click':
                 badges += '<span class="badge cockpit">Clickable cockpit</span>'
+            elif cockpit == 'view':
+                badges += '<span class="badge view">Cockpit view</span>'
             if standin:
                 badges += '<span class="badge standin">Stand-in airframe for now</span>'
             if badges:

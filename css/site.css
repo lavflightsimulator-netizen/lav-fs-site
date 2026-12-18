@@ -98,6 +98,7 @@ code,.mono{font-family:var(--mono);font-weight:500}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .badge{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid}
 .badge.cockpit{color:var(--green);border-color:rgba(76,201,160,.55)}
+.badge.view{color:var(--link);border-color:rgba(169,184,255,.5)}
 .badge.standin{color:var(--amber);border-color:rgba(255,181,71,.55)}
 .group{margin-top:56px}
 .group:first-of-type{margin-top:0}
