@@ -250,3 +250,125 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   .credits .t td::before{content:attr(data-label) ": ";color:var(--dim)}
   .credits .t td.nw{white-space:normal}
 }
+
+/* ================================================================
+   Fun layer: motion, hover and the small interactive bits.
+   Everything here is decoration on top of a page that already works;
+   "reduce motion" switches all of it off at the end of the file.
+   ================================================================ */
+
+/* Hero entrance and a slow drift on the picture */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:scale(1.08) translateX(1.5%)}to{transform:none}}
+.hero-img img{animation:drift 16s cubic-bezier(.2,.6,.2,1) both}
+.hero-body > *{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero-body > :nth-child(2){animation-delay:.08s}
+.hero-body > :nth-child(3){animation-delay:.18s}
+.hero-body > :nth-child(4){animation-delay:.28s}
+.hero-body > :nth-child(5){animation-delay:.38s}
+
+/* Buttons: lift, glow and a shine that sweeps across now and then */
+.btn{position:relative;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px -8px rgba(123,147,255,.7)}
+.btn:active{transform:translateY(0);box-shadow:none}
+.btn-lg::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:shine 6s ease-in-out 1.6s infinite;pointer-events:none}
+@keyframes shine{0%,72%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.btn-lg svg{transition:transform .2s ease}
+.btn-lg:hover svg{transform:translateY(3px)}
+
+/* Copy button beside the hash */
+.hash-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.copy{font:inherit;font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--link);background:transparent;border:1px solid rgba(169,184,255,.45);border-radius:999px;padding:3px 10px;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.copy:hover{background:rgba(123,147,255,.14);color:#fff}
+.copy.done{color:var(--green);border-color:rgba(76,201,160,.6)}
+
+/* Stats: a little underline that fills in */
+.stats div{position:relative;padding-bottom:10px}
+.stats div::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:36px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--amber));transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .2s}
+.js .stats:not(.in) div::after{transform:scaleX(0)}
+.stats dd{font-variant-numeric:tabular-nums}
+
+/* Reveal on scroll (only when the script is running) */
+.js .reveal{opacity:0;translate:0 26px;transition:opacity .7s ease var(--d,0s),translate .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .25s ease,border-color .25s ease,box-shadow .25s ease,background-color .25s ease}
+.js .reveal.in{opacity:1;translate:none}
+
+/* Feature cards: lift, glow, zoom; the picture opens larger */
+.card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover,.card:focus-within{transform:translateY(-4px);border-color:rgba(123,147,255,.55);box-shadow:0 18px 40px -18px rgba(0,0,0,.8),0 0 0 1px rgba(123,147,255,.15)}
+.shot{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;border-radius:0}
+.shot img{transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .3s ease}
+.card:hover .shot img,.shot:focus-visible img{transform:scale(1.06);filter:saturate(1.15)}
+.shot::after{content:"";position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:rgba(15,16,32,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23f4f3f7' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center no-repeat;opacity:0;transform:scale(.8);transition:opacity .2s ease,transform .2s ease}
+.card:hover .shot::after,.shot:focus-visible::after{opacity:1;transform:none}
+.shot:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+/* Hangar: the aeroplane takes off when you point at it */
+.plane{position:relative;overflow:hidden;transition:transform .25s ease,border-color .25s ease,background-color .25s ease}
+.plane::before{content:"";position:absolute;inset:auto -20% -60% -20%;height:90%;background:radial-gradient(closest-side,rgba(123,147,255,.18),transparent);opacity:0;transition:opacity .3s ease;pointer-events:none}
+.plane:hover{transform:translateY(-3px);border-color:rgba(123,147,255,.5);background-color:#1e1e28}
+.plane:hover::before{opacity:1}
+.plane img{transition:transform .6s cubic-bezier(.3,.6,.2,1)}
+.plane:hover img{transform:translate(6%,-10%) rotate(-5deg) scale(1.05)}
+
+/* Aircraft page filters */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 40px}
+.filters[hidden]{display:none}
+.chip{font:inherit;font-size:16px;font-weight:500;color:var(--fg);background:transparent;border:1px solid var(--field-line);border-radius:999px;padding:9px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background-color .15s ease,border-color .15s ease,transform .15s ease}
+.chip:hover{border-color:var(--accent);transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:#2a2f55;border-color:var(--accent)}
+.chip .n{font-family:var(--mono);font-weight:500;font-size:12px;color:var(--dim)}
+.chip[aria-pressed="true"] .n{color:var(--link)}
+.plane.out,.group.out{display:none}
+.plane.pop{animation:pop .35s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
+@keyframes pop{from{opacity:0;translate:0 12px;scale:.98}to{opacity:1;translate:none;scale:none}}
+
+/* Sticky bars */
+html{scroll-padding-top:96px}
+@media (max-width:640px){html{scroll-padding-top:72px}}
+.dock{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(20,20,27,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.dock.show{transform:none}
+.dock .nav{max-width:var(--wrap);margin:0 auto;padding-top:10px;padding-bottom:10px}
+.dock .nav .brand img{height:40px}
+@media (min-width:641px){
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(20,20,27,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+}
+
+/* Back to top */
+.to-top{position:fixed;right:20px;bottom:20px;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid rgba(123,147,255,.5);background:rgba(26,26,34,.9);color:var(--fg);cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s ease,transform .25s ease,background-color .2s ease}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:#2a2f55}
+.to-top svg{transition:transform .2s ease}
+.to-top:hover svg{transform:translateY(-3px)}
+
+/* Picture viewer */
+.viewer{width:min(1200px,94vw);max-height:94vh;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--deep);color:var(--fg);overflow:hidden}
+.viewer::backdrop{background:rgba(8,8,12,.82);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.viewer[open]{animation:zoom-in .28s cubic-bezier(.2,.7,.2,1)}
+@keyframes zoom-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.viewer figure{margin:0}
+.viewer img{display:block;width:100%;height:auto;max-height:calc(94vh - 72px);object-fit:contain;background:#000}
+.viewer figcaption{display:flex;align-items:center;gap:12px;padding:14px 16px;font-size:16px}
+.viewer figcaption .t1{flex:1;min-width:0}
+.viewer figcaption b{display:block;font-size:18px}
+.viewer figcaption span{color:var(--dim);font-size:15px}
+.vbtn{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--field-line);background:transparent;color:var(--fg);cursor:pointer;display:grid;place-items:center;font:inherit;font-size:20px;line-height:1}
+.vbtn:hover{border-color:var(--accent);background:rgba(123,147,255,.12)}
+
+/* 404: something always flies past */
+.flyby{position:relative;height:150px;margin-top:40px;overflow:hidden;border-top:1px dashed var(--line)}
+.flyby img{position:absolute;top:22px;left:0;width:220px;height:auto;animation:flyby 9s linear infinite}
+@keyframes flyby{from{transform:translateX(-260px) translateY(30px) rotate(-6deg)}to{transform:translateX(calc(100vw + 40px)) translateY(-20px) rotate(-6deg)}}
+
+@media (max-width:640px){
+  .dock .nav-links li:not(:last-child){display:none}
+  .dock .nav::after{display:none}
+  .dock .nav .brand img{height:34px}
+  .to-top{right:14px;bottom:14px;width:44px;height:44px}
+  .viewer figcaption span{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;translate:none}
+  .plane:hover img,.card:hover .shot img{transform:none}
+}

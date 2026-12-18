@@ -23,6 +23,8 @@
 <meta name="twitter:image" content="https://lavimanor.github.io/lav-flight-simulator-site/og-image.jpg">
 <link rel="preload" href="fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="js/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,29 +41,40 @@
   <p>Each one has its own flight model. Four have a cockpit you can click, switch by switch, and the J-10C and the Su-25SM have a cockpit view with a head-up display.</p>
 </div>
 <div class="wrap" style="padding-bottom:96px">
-<section class="group" aria-labelledby="g-fighters">
+<div class="filters" role="group" aria-label="Show aircraft" hidden>
+  <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+  <button type="button" class="chip" data-filter="fighters" aria-pressed="false">Fighters</button>
+  <button type="button" class="chip" data-filter="attack" aria-pressed="false">Attack</button>
+  <button type="button" class="chip" data-filter="bombers" aria-pressed="false">Bombers</button>
+  <button type="button" class="chip" data-filter="airliners" aria-pressed="false">Airliners</button>
+  <button type="button" class="chip" data-filter="trainer" aria-pressed="false">Trainer</button>
+  <button type="button" class="chip" data-filter="special" aria-pressed="false">Special</button>
+  <button type="button" class="chip" data-filter="cockpit" aria-pressed="false">With a cockpit</button>
+</div>
+<p class="sr-only" id="filter-status" role="status"></p>
+<section class="group" data-group="fighters" aria-labelledby="g-fighters">
   <h2 id="g-fighters">Fighters <span class="count">10</span></h2>
   <ul class="hangar" role="list">
     <li class="plane"><img src="img/aircraft/f16.webp" width="480" height="204" loading="lazy" alt="F-16C Fighting Falcon"><div class="name">F-16C Fighting Falcon</div><div class="role">Multirole fighter</div></li>
     <li class="plane"><img src="img/aircraft/f18.webp" width="480" height="182" loading="lazy" alt="F/A-18E Super Hornet"><div class="name">F/A-18E Super Hornet</div><div class="role">Carrier-based multirole fighter</div></li>
-    <li class="plane"><img src="img/aircraft/f22.webp" width="480" height="173" loading="lazy" alt="F-22A Raptor"><div class="name">F-22A Raptor</div><div class="role">Stealth air-superiority fighter</div><div class="badges"><span class="badge cockpit">Clickable cockpit</span></div></li>
-    <li class="plane"><img src="img/aircraft/f35.webp" width="480" height="182" loading="lazy" alt="F-35A Lightning II"><div class="name">F-35A Lightning II</div><div class="role">Stealth multirole fighter</div><div class="badges"><span class="badge cockpit">Clickable cockpit</span></div></li>
-    <li class="plane"><img src="img/aircraft/f35b.webp" width="480" height="182" loading="lazy" alt="F-35B Lightning II"><div class="name">F-35B Lightning II</div><div class="role">Hovers and lands vertically</div><div class="badges"><span class="badge cockpit">Clickable cockpit</span></div></li>
-    <li class="plane"><img src="img/aircraft/j10.webp" width="480" height="194" loading="lazy" alt="J-10C Vigorous Dragon"><div class="name">J-10C Vigorous Dragon</div><div class="role">Delta-canard multirole fighter</div><div class="badges"><span class="badge view">Cockpit view</span></div></li>
+    <li class="plane" data-cockpit="click"><img src="img/aircraft/f22.webp" width="480" height="173" loading="lazy" alt="F-22A Raptor"><div class="name">F-22A Raptor</div><div class="role">Stealth air-superiority fighter</div><div class="badges"><span class="badge cockpit">Clickable cockpit</span></div></li>
+    <li class="plane" data-cockpit="click"><img src="img/aircraft/f35.webp" width="480" height="182" loading="lazy" alt="F-35A Lightning II"><div class="name">F-35A Lightning II</div><div class="role">Stealth multirole fighter</div><div class="badges"><span class="badge cockpit">Clickable cockpit</span></div></li>
+    <li class="plane" data-cockpit="click"><img src="img/aircraft/f35b.webp" width="480" height="182" loading="lazy" alt="F-35B Lightning II"><div class="name">F-35B Lightning II</div><div class="role">Hovers and lands vertically</div><div class="badges"><span class="badge cockpit">Clickable cockpit</span></div></li>
+    <li class="plane" data-cockpit="view"><img src="img/aircraft/j10.webp" width="480" height="194" loading="lazy" alt="J-10C Vigorous Dragon"><div class="name">J-10C Vigorous Dragon</div><div class="role">Delta-canard multirole fighter</div><div class="badges"><span class="badge view">Cockpit view</span></div></li>
     <li class="plane"><img src="img/aircraft/j20.webp" width="480" height="159" loading="lazy" alt="J-20A Mighty Dragon"><div class="name">J-20A Mighty Dragon</div><div class="role">Stealth heavy fighter</div></li>
     <li class="plane"><img src="img/aircraft/j35.webp" width="480" height="192" loading="lazy" alt="J-35A"><div class="name">J-35A</div><div class="role">Stealth fighter</div></li>
     <li class="plane"><img src="img/aircraft/su35.webp" width="480" height="178" loading="lazy" alt="Su-35S Flanker-E"><div class="name">Su-35S Flanker-E</div><div class="role">Thrust-vectoring air-superiority fighter</div></li>
     <li class="plane"><img src="img/aircraft/su57.webp" width="480" height="166" loading="lazy" alt="Su-57 Felon"><div class="name">Su-57 Felon</div><div class="role">Stealth fighter</div></li>
   </ul>
 </section>
-<section class="group" aria-labelledby="g-attack">
+<section class="group" data-group="attack" aria-labelledby="g-attack">
   <h2 id="g-attack">Attack <span class="count">2</span></h2>
   <ul class="hangar" role="list">
     <li class="plane"><img src="img/aircraft/a10.webp" width="480" height="160" loading="lazy" alt="A-10C Thunderbolt II"><div class="name">A-10C Thunderbolt II</div><div class="role">Ground attack, built around a 30 mm cannon</div></li>
-    <li class="plane"><img src="img/aircraft/su25.webp" width="480" height="157" loading="lazy" alt="Su-25SM Frogfoot"><div class="name">Su-25SM Frogfoot</div><div class="role">Armoured ground attack</div><div class="badges"><span class="badge view">Cockpit view</span></div></li>
+    <li class="plane" data-cockpit="view"><img src="img/aircraft/su25.webp" width="480" height="157" loading="lazy" alt="Su-25SM Frogfoot"><div class="name">Su-25SM Frogfoot</div><div class="role">Armoured ground attack</div><div class="badges"><span class="badge view">Cockpit view</span></div></li>
   </ul>
 </section>
-<section class="group" aria-labelledby="g-bombers">
+<section class="group" data-group="bombers" aria-labelledby="g-bombers">
   <h2 id="g-bombers">Bombers <span class="count">4</span></h2>
   <ul class="hangar" role="list">
     <li class="plane"><img src="img/aircraft/b1.webp" width="480" height="154" loading="lazy" alt="B-1B Lancer"><div class="name">B-1B Lancer</div><div class="role">Swing-wing bomber</div></li>
@@ -70,7 +83,7 @@
     <li class="plane"><img src="img/aircraft/tu22.webp" width="480" height="189" loading="lazy" alt="Tu-22M3 Backfire"><div class="name">Tu-22M3 Backfire</div><div class="role">Swing-wing bomber</div></li>
   </ul>
 </section>
-<section class="group" aria-labelledby="g-airliners">
+<section class="group" data-group="airliners" aria-labelledby="g-airliners">
   <h2 id="g-airliners">Airliners <span class="count">3</span></h2>
   <ul class="hangar" role="list">
     <li class="plane"><img src="img/aircraft/a320.webp" width="480" height="197" loading="lazy" alt="Airbus A320-200"><div class="name">Airbus A320-200</div><div class="role">Narrow-body airliner</div></li>
@@ -78,13 +91,13 @@
     <li class="plane"><img src="img/aircraft/concorde.webp" width="480" height="193" loading="lazy" alt="Concorde"><div class="name">Concorde</div><div class="role">Supersonic airliner</div></li>
   </ul>
 </section>
-<section class="group" aria-labelledby="g-trainer">
+<section class="group" data-group="trainer" aria-labelledby="g-trainer">
   <h2 id="g-trainer">Trainer <span class="count">1</span></h2>
   <ul class="hangar" role="list">
-    <li class="plane"><img src="img/aircraft/pa28.webp" width="480" height="194" loading="lazy" alt="Piper PA-28-181 Archer II"><div class="name">Piper PA-28-181 Archer II</div><div class="role">Four-seat trainer, the flight school aeroplane</div><div class="badges"><span class="badge cockpit">Clickable cockpit</span></div></li>
+    <li class="plane" data-cockpit="click"><img src="img/aircraft/pa28.webp" width="480" height="194" loading="lazy" alt="Piper PA-28-181 Archer II"><div class="name">Piper PA-28-181 Archer II</div><div class="role">Four-seat trainer, the flight school aeroplane</div><div class="badges"><span class="badge cockpit">Clickable cockpit</span></div></li>
   </ul>
 </section>
-<section class="group" aria-labelledby="g-special">
+<section class="group" data-group="special" aria-labelledby="g-special">
   <h2 id="g-special">Special <span class="count">1</span></h2>
   <ul class="hangar" role="list">
     <li class="plane"><img src="img/aircraft/sr71.webp" width="480" height="161" loading="lazy" alt="SR-71A Blackbird"><div class="name">SR-71A Blackbird</div><div class="role">Mach 3 reconnaissance</div></li>

@@ -46,6 +46,8 @@ def head(title, desc, path):
 <meta name="twitter:image" content="{SITE_URL}og-image.jpg">
 <link rel="preload" href="fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="js/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -148,10 +150,15 @@ def aircraft_page():
   <p>Each one has its own flight model. {words.get(len(clickable), len(clickable))} have a cockpit you can click, switch by switch, and the {view_names} have a cockpit view with a head-up display.</p>
 </div>
 <div class="wrap" style="padding-bottom:96px">
+<div class="filters" role="group" aria-label="Show aircraft" hidden>
+  <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+''' + ''.join(f'  <button type="button" class="chip" data-filter="{g[0].lower()}" aria-pressed="false">{g[0]}</button>\n' for g in GROUPS) + '''  <button type="button" class="chip" data-filter="cockpit" aria-pressed="false">With a cockpit</button>
+</div>
+<p class="sr-only" id="filter-status" role="status"></p>
 ''')
     for gname, planes in GROUPS:
         gid = gname.lower()
-        out.append(f'<section class="group" aria-labelledby="g-{gid}">\n'
+        out.append(f'<section class="group" data-group="{gid}" aria-labelledby="g-{gid}">\n'
                    f'  <h2 id="g-{gid}">{gname} <span class="count">{len(planes)}</span></h2>\n'
                    f'  <ul class="hangar" role="list">\n')
         for aid, name, what, cockpit, standin in planes:
@@ -166,7 +173,8 @@ def aircraft_page():
                 badges += '<span class="badge standin">Stand-in airframe for now</span>'
             if badges:
                 badges = f'<div class="badges">{badges}</div>'
-            out.append(f'    <li class="plane"><img src="img/aircraft/{aid}.webp" width="{w}" height="{h}" loading="lazy" alt="{html.escape(alt)}">'
+            ck = f' data-cockpit="{cockpit}"' if cockpit else ''
+            out.append(f'    <li class="plane"{ck}><img src="img/aircraft/{aid}.webp" width="{w}" height="{h}" loading="lazy" alt="{html.escape(alt)}">'
                        f'<div class="name">{html.escape(name)}</div><div class="role">{html.escape(what)}</div>{badges}</li>\n')
         out.append('  </ul>\n</section>\n')
     out.append('</div>\n</main>\n')

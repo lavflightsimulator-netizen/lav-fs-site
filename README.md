@@ -13,7 +13,10 @@ third-party calls (the fonts are served from `fonts/`). It follows design direct
 | `thanks.html` | Where the bug form lands after sending |
 | `404.html` | Shown by GitHub Pages for any missing address |
 
-Also here: `css/site.css`, `js/bugs.js` (the form works without it), `img/`, `fonts/`
+Also here: `css/site.css`, `js/site.js` (the fun layer: scroll reveals, counting stats, the
+pinned bar, back-to-top, the copy-hash button, the picture viewer, the aircraft filters and
+the 404 fly-by; every page works without it, and it all stands still for visitors who turn on
+"reduce motion"), `js/bugs.js` (the form works without it), `img/`, `fonts/`
 (with their OFL licences), `lfs-system-requirements.pdf`, the favicons, `og-image.jpg`
 (the 1200 × 630 share picture) and `tools/build_pages.py`.
 
