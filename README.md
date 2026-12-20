@@ -8,6 +8,7 @@ third-party calls (the fonts are served from `fonts/`). It follows design direct
 | --- | --- |
 | `index.html` | Home: hero and Download button, stats, features, hangar, system requirements, FAQ |
 | `aircraft.html` | All 21 aircraft, grouped, with the four clickable cockpits and two cockpit views marked |
+| `news.html` | What's new: news posts, newest first (see "Posting news" below) |
 | `bugs.html` | Bug report form, "make the zip" steps, known issues |
 | `credits.html` | Model, software and font credits, generated from the game's `CREDITS.md` |
 | `thanks.html` | Where the bug form lands after sending |
@@ -53,7 +54,7 @@ below). Until then the Send button tells reporters that bug reports aren't switc
 
 The site goes in its own **public** repository that holds only this folder. The game zip
 goes on that repository's **Releases** page, because GitHub refuses files over 100 MB in a
-repository and the zip is 264.5 MB (a release file can be up to 2 GB).
+repository and the zip is 249.6 MB (a release file can be up to 2 GB).
 
 ### 1. Create the repository
 
@@ -213,6 +214,22 @@ Tally's free plan takes file uploads up to 10 MB each and has no monthly report 
 
    and delete the `<script src="js/bugs.js" defer></script>` line. Tally's embed snippet
    (Share → Embed) also works in place of the form, but it loads scripts from tally.so.
+
+## Posting news
+
+News lives in `news.html` only; nothing else needs editing.
+
+1. Open `news.html`. Near the top is a commented-out template post (between the
+   `POSTING NEWS` lines). Copy the `<article> … </article>` part of it.
+2. Paste it just above the newest post, so the newest stays first.
+3. Change the `id` (date plus a short name, e.g. `2027-01-11-release`; the date link uses it
+   too), the date (`datetime="2027-01-11"` and the text `11 January 2027`), the tag
+   (`Update`, `Test build`, `Fixes`, `Announcement`), the title and the paragraphs.
+4. Push. The home page's news strip picks up the newest post's title and date by itself
+   (`js/site.js` reads it from `news.html`).
+
+Each post can be linked to directly: `news.html#2027-01-11-release`. Keep pictures to the
+`img/` sizes below. Never put dates that aren't announced yet into a post.
 
 ## Changing the content
 

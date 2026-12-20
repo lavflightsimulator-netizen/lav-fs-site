@@ -11,7 +11,7 @@
   };
 
   // ---- Reveal on scroll -------------------------------------------------
-  var revealTargets = $$('.section-head, #features > .eyebrow, #features > .h2, .features > li, .hangar > li, #specs > *, .faq > div, .group > h2, .bug-form, .bug-side > section, .credits > h2, .credits > .table-wrap, .page-head > *');
+  var revealTargets = $$('.section-head, #features > .eyebrow, #features > .h2, .features > li, .hangar > li, #specs > *, .faq > div, .group > h2, .bug-form, .bug-side > section, .credits > h2, .credits > .table-wrap, .page-head > *, .posts > .post');
   revealTargets.forEach(function (el) {
     el.classList.add('reveal');
     var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
@@ -228,5 +228,24 @@
   if (fly) {
     var ids = 'a10 a320 a350 b1 concorde f16 f18 f22 f35 f35b j10 j20 j35 pa28 sr71 su25 su35 su57 tu160 tu22'.split(' ');
     fly.src = 'img/aircraft/' + ids[Math.floor(Math.random() * ids.length)] + '.webp';
+  }
+
+  // ---- Home: the news strip shows the newest post on news.html ----------
+  // Posting means editing news.html only; this keeps the strip in step.
+  // If the fetch fails (opened from disk, offline) the strip keeps its text.
+  var bar = $('#newsbar');
+  if (bar && window.fetch && window.DOMParser) {
+    fetch('news.html', { cache: 'no-cache' }).then(function (r) {
+      return r.ok ? r.text() : Promise.reject(r.status);
+    }).then(function (html) {
+      var post = $('article.post', new DOMParser().parseFromString(html, 'text/html'));
+      var time = post && $('time', post), title = post && $('h2', post);
+      if (!time || !title) return;
+      var d = new Date(time.getAttribute('datetime') + 'T12:00:00');
+      $('.nb-date', bar).textContent = isNaN(d) ? time.textContent
+        : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      $('.nb-title', bar).textContent = title.textContent;
+      if (post.id) bar.href = 'news.html#' + post.id;
+    }).catch(function () {});
   }
 })();

@@ -195,6 +195,31 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .credits .t td.src{min-width:150px}
 .credits .t td.note{color:var(--dim)}
 
+/* What's new */
+.posts{max-width:960px;margin-left:0;padding-bottom:96px;display:flex;flex-direction:column}
+.post{display:grid;grid-template-columns:190px 1fr;gap:12px 40px;padding:40px 0;border-top:1px solid var(--line);scroll-margin-top:110px}
+.post:first-of-type{border-top:0;padding-top:8px}
+.post-meta{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:6px}
+.post-date{font-family:var(--mono);font-weight:500;font-size:14px;letter-spacing:.04em;color:var(--dim);text-decoration:none}
+.post-date:hover{color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.post-tag{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;color:var(--amber);border:1px solid rgba(255,181,71,.55)}
+.post-body h2{font-size:clamp(26px,3vw,32px);line-height:1.15}
+.post-body p{margin:14px 0 0;color:var(--body);font-size:18px;line-height:1.6;max-width:680px}
+.post-body b{color:var(--soft)}
+.post-body img{display:block;margin-top:20px;border-radius:12px;border:1px solid var(--line)}
+.post-body .post-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:24px}
+.post:target .post-body h2{color:var(--accent-hi)}
+
+/* Latest-news strip on the home page */
+.newsbar{border-bottom:1px solid var(--line)}
+.newsbar a{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;max-width:var(--wrap);margin:0 auto;padding:18px var(--pad);color:var(--fg);text-decoration:none;font-size:18px}
+.newsbar .eyebrow{color:var(--amber)}
+.newsbar .nb-date{font-family:var(--mono);font-weight:500;font-size:14px;color:var(--dim)}
+.newsbar .nb-title{font-weight:600}
+.newsbar .nb-go{margin-left:auto;color:var(--link);font-weight:600;font-size:16px}
+.newsbar a:hover .nb-title{text-decoration:underline;text-underline-offset:5px}
+.newsbar a:hover .nb-go{color:#fff}
+
 /* Simple pages */
 .center-page{padding-top:96px;padding-bottom:120px;max-width:760px}
 .center-page h1{font-size:clamp(40px,6vw,64px);margin:12px 0 0}
@@ -234,6 +259,11 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   .bug-form{padding:22px}
   .panel{padding:22px}
   .page-head{padding-top:40px}
+  .post{grid-template-columns:1fr;gap:10px;padding:32px 0}
+  .post-meta{flex-direction:row;align-items:center;gap:12px;padding-top:0}
+  .post-body p{font-size:17px}
+  .newsbar a{font-size:16px}
+  .newsbar .nb-go{margin-left:0}
   .t{font-size:16px}
   #specs .t{min-width:0;font-size:15px;line-height:1.35}
   #specs .t th,#specs .t td{padding:11px 10px}

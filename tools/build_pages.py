@@ -55,7 +55,8 @@ def head(title, desc, path):
 
 
 def topbar(current):
-    links = [('index.html', 'Home'), ('aircraft.html', 'Aircraft'), ('bugs.html', 'Report a bug')]
+    links = [('index.html', 'Home'), ('aircraft.html', 'Aircraft'), ('news.html', "What's new"),
+             ('bugs.html', 'Report a bug')]
     items = ''.join(
         f'<li><a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a></li>' for h, t in links)
     return f'''<header class="topbar">
@@ -74,6 +75,7 @@ FOOT = '''<footer class="foot">
       <li><a href="https://www.youtube.com/@LAVFlightSimulator" rel="noopener">YouTube</a></li>
       <li><a href="index.html">Home</a></li>
       <li><a href="aircraft.html">Aircraft</a></li>
+      <li><a href="news.html">What's new</a></li>
       <li><a href="credits.html">Credits</a></li>
       <li><a href="bugs.html">Report a bug</a></li>
     </ul></nav>
