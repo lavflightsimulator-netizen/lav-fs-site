@@ -49,5 +49,34 @@
       return;
     }
     say('');
+
+    // Send in the background through the service's AJAX address: the plain form post
+    // can hang on its own "not a robot" page. Without fetch, the normal post is used.
+    if (!window.fetch || !window.FormData) return;
+    e.preventDefault();
+    var btn = form.querySelector('button[type=submit]');
+    var label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
+    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json' },
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      clearTimeout(timer);
+      if (j && (j.success === true || j.success === 'true')) {
+        window.location.href = form.elements._next.value;
+      } else {
+        throw new Error((j && j.message) || 'failed');
+      }
+    }).catch(function () {
+      clearTimeout(timer);
+      btn.disabled = false;
+      btn.textContent = label;
+      say('The report did not go through. Check your connection and press Send again.');
+    });
   });
 })();
