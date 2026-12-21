@@ -17,7 +17,7 @@ CC0 = 'https://creativecommons.org/publicdomain/zero/1.0/'
 OFL = 'https://openfontlicense.org/'
 
 # The live site's address, ending in /. Used for the share (og:/twitter:) tags.
-SITE_URL = 'https://lavimanor.github.io/lav-flight-simulator-site/'
+SITE_URL = 'https://lavflightsimulator-netizen.github.io/lav-fs-site/'
 
 
 def head(title, desc, path):

@@ -26,23 +26,23 @@ this PC and is not published.
 
 ## Addresses
 
-The site lives at https://lavimanor.github.io/lav-flight-simulator-site/ (repository
-`lavimanor/lav-flight-simulator-site`). These are already filled in; each is marked with a
+The site lives at https://lavflightsimulator-netizen.github.io/lav-fs-site/ (repository
+`lavflightsimulator-netizen/lav-fs-site`). These are already filled in; each is marked with a
 comment, so search for it if the address ever changes:
 
 1. **Download link**, in `index.html` only (look for `DOWNLOAD URL`). Every other Download
    button on the site points at it. Now:
-   `https://github.com/lavimanor/lav-flight-simulator-site/releases/download/v1.0.0/LFS-1.0.0-Test-Build.zip`
+   `https://github.com/lavflightsimulator-netizen/lav-fs-site/releases/download/v1.0.0/LFS-1.0.0-Test-Build.zip`
 2. **Site address** in the share (`og:`/`twitter:`) tags of every page, and `SITE_URL` near
    the top of `tools/build_pages.py`. If you move to your own domain, replace
-   `https://lavimanor.github.io/lav-flight-simulator-site/` everywhere. In PowerShell, from
+   `https://lavflightsimulator-netizen.github.io/lav-fs-site/` everywhere. In PowerShell, from
    inside the site folder:
 
    ```powershell
-   Get-ChildItem *.html | ForEach-Object { $t = [IO.File]::ReadAllText($_.FullName) -replace 'https://lavimanor.github.io/lav-flight-simulator-site/', 'https://YOUR-ADDRESS/'; [IO.File]::WriteAllText($_.FullName, $t) }
+   Get-ChildItem *.html | ForEach-Object { $t = [IO.File]::ReadAllText($_.FullName) -replace 'https://lavflightsimulator-netizen.github.io/lav-fs-site/', 'https://YOUR-ADDRESS/'; [IO.File]::WriteAllText($_.FullName, $t) }
    ```
 
-3. **404 base**, in `404.html` (look for `404 BASE`): `/lav-flight-simulator-site/` now.
+3. **404 base**, in `404.html` (look for `404 BASE`): `/lav-fs-site/` now.
    Change it to `/` if the site moves to the root of an address (a custom domain).
 
 **Still to do: the bug form address**, in `bugs.html` (look for `FORM ENDPOINT`). The
@@ -87,7 +87,7 @@ git commit -m "LAV Flight Simulator website"
 ```
 
 ```powershell
-git remote add origin https://github.com/lavimanor/lav-flight-simulator-site.git
+git remote add origin https://github.com/lavflightsimulator-netizen/lav-fs-site.git
 ```
 
 ```powershell
@@ -114,7 +114,7 @@ In the repository: **Releases** → **Draft a new release**.
 The download link is then:
 
 ```
-https://github.com/lavimanor/lav-flight-simulator-site/releases/download/v1.0.0/LFS-1.0.0-Test-Build.zip
+https://github.com/lavflightsimulator-netizen/lav-fs-site/releases/download/v1.0.0/LFS-1.0.0-Test-Build.zip
 ```
 
 Right-click the zip on the release page → Copy link address to be sure; it must match
