@@ -50,8 +50,9 @@
     }
     say('');
 
-    // Send in the background through the service's AJAX address: the plain form post
-    // can hang on its own "not a robot" page. Without fetch, the normal post is used.
+    // Send in the background. If the form names a relay (data-relay, our own Google Apps
+    // Script), the report goes there as JSON with the file inline; otherwise through the
+    // form service's AJAX address. Without fetch the normal post is used.
     if (!window.fetch || !window.FormData) return;
     e.preventDefault();
     var btn = form.querySelector('button[type=submit]');
@@ -59,20 +60,54 @@
     btn.disabled = true;
     btn.textContent = 'Sending…';
     var ctl = window.AbortController ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
-    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { Accept: 'application/json' },
-      signal: ctl ? ctl.signal : undefined
-    }).then(function (r) { return r.json(); }).then(function (j) {
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 60000);
+    var relay = form.getAttribute('data-relay');
+
+    function done(j) {
       clearTimeout(timer);
-      if (j && (j.success === true || j.success === 'true')) {
+      if (j && (j.success === true || j.success === 'true' || j.ok === true)) {
         window.location.href = form.elements._next.value;
       } else {
-        throw new Error((j && j.message) || 'failed');
+        throw new Error('failed');
       }
-    }).catch(function () {
+    }
+    function readFile(file) {
+      return new Promise(function (ok, no) {
+        if (!file) { ok(null); return; }
+        var r = new FileReader();
+        r.onload = function () {
+          var s = String(r.result);
+          ok({ name: file.name, data: s.slice(s.indexOf(',') + 1) });
+        };
+        r.onerror = no;
+        r.readAsDataURL(file);
+      });
+    }
+
+    var sending;
+    if (relay) {
+      sending = readFile(f).then(function (file) {
+        var fields = {};
+        new FormData(form).forEach(function (v, k) {
+          if (typeof v === 'string' && k.charAt(0) !== '_') fields[k] = v;
+          if (k === '_honey') fields[k] = v;
+        });
+        return fetch(relay, {
+          method: 'POST',
+          body: JSON.stringify({ fields: fields, file: file }),
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          signal: ctl ? ctl.signal : undefined
+        });
+      });
+    } else {
+      sending = fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+        signal: ctl ? ctl.signal : undefined
+      });
+    }
+    sending.then(function (r) { return r.json(); }).then(done).catch(function () {
       clearTimeout(timer);
       btn.disabled = false;
       btn.textContent = label;

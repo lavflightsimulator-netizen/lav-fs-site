@@ -178,6 +178,22 @@ hidden `_honey` field catches simple bots too. Each report arrives as a table wi
 kind of problem, summary, aircraft, where, how often, details, nickname, email and the
 attached zip. If the reporter gave an email, reply to the message to ask them a question.
 
+### Option C: our own relay (Google Apps Script, free, attachments)
+
+`tools/bug_relay.gs` emails each report, with its zip or screenshot, to the Google account
+that owns the script. No card, no domain.
+
+1. Signed in as the receiving Google account, open script.google.com, New project, paste in
+   `tools/bug_relay.gs`, save.
+2. Deploy, New deployment, type Web app. Execute as: Me. Who has access: Anyone. Deploy and
+   allow the permissions (it sends mail as you).
+3. Copy the Web app URL (`https://script.google.com/macros/s/.../exec`).
+4. In `bugs.html`, add `data-relay="THAT-URL"` to the `<form>` tag. Push.
+
+Limits: 10 MB per file (checked by the page and the script), 60 reports a day, and
+Google's own mail quota. After changing the script, Deploy, Manage deployments, edit, New
+version; the URL stays the same.
+
 ### Option B: Tally, on its own page
 
 Tally's free plan takes file uploads up to 10 MB each and has no monthly report limit.
