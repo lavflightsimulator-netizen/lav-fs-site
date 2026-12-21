@@ -222,13 +222,13 @@ News lives in `news.html` only; nothing else needs editing.
 1. Open `news.html`. Near the top is a commented-out template post (between the
    `POSTING NEWS` lines). Copy the `<article> … </article>` part of it.
 2. Paste it just above the newest post, so the newest stays first.
-3. Change the `id` (date plus a short name, e.g. `2027-01-11-release`; the date link uses it
-   too), the date (`datetime="2027-01-11"` and the text `11 January 2027`), the tag
+3. Change the `id` (date plus a short name, e.g. `2027-03-01-release`; the date link uses it
+   too), the date (`datetime="2027-03-01"` and the text `1 March 2027`), the tag
    (`Update`, `Test build`, `Fixes`, `Announcement`), the title and the paragraphs.
 4. Push. The home page's news strip picks up the newest post's title and date by itself
    (`js/site.js` reads it from `news.html`).
 
-Each post can be linked to directly: `news.html#2027-01-11-release`. Keep pictures to the
+Each post can be linked to directly: `news.html#2027-03-01-release`. Keep pictures to the
 `img/` sizes below. Never put dates that aren't announced yet into a post.
 
 ## Changing the content
