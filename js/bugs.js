@@ -13,6 +13,12 @@
   var original = text.innerHTML;
   var files = [];
   var list = document.getElementById('picked-list');
+  if (!list) { // an older cached copy of the page has no list yet
+    list = document.createElement('ul');
+    list.id = 'picked-list';
+    list.className = 'picked-list';
+    drop.parentNode.insertBefore(list, drop.nextSibling);
+  }
 
   function say(s) { msg.textContent = s; msg.hidden = !s; }
   function total() { return files.reduce(function (n, f) { return n + f.size; }, 0); }
