@@ -165,6 +165,11 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .drop .choose{color:var(--link);font-weight:600}
 .drop .small{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--dim);overflow-wrap:anywhere}
 .drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.picked-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.picked-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--field,rgba(255,255,255,.04));border:1px solid var(--field-line);border-radius:8px;padding:8px 12px;font-size:15px}
+.picked-list .picked{color:var(--fg);overflow-wrap:anywhere}
+.picked-list .rm{flex:none;background:none;border:0;color:var(--link);font:inherit;font-weight:600;cursor:pointer;padding:4px 6px;border-radius:6px}
+.picked-list .rm:hover{text-decoration:underline}
 .drop .picked{color:var(--fg);font-weight:600;overflow-wrap:anywhere}
 .send-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
 .send-row .btn{font-size:19px;padding:16px 28px;border-radius:12px}

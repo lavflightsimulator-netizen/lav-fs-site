@@ -108,13 +108,14 @@
   </div>
 
   <div>
-    <p class="lbl" id="zip-label" style="margin:0 0 8px">Your bug-report zip</p>
+    <p class="lbl" id="zip-label" style="margin:0 0 8px">Your bug-report zip and screenshots</p>
     <div class="drop" id="drop">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a9b8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m6 9 6-6 6 6"/><path d="M4 20h16"/></svg>
-      <span id="drop-text"><span class="choose">Choose the zip</span> or drop it here</span>
-      <span class="small" id="zip-hint">LFS-bug-report-….zip · up to 10 MB · a screenshot works too</span>
-      <input id="zip" name="attachment" type="file" accept=".zip,.png,.jpg,.jpeg" aria-labelledby="zip-label" aria-describedby="zip-hint">
+      <span id="drop-text"><span class="choose">Choose files</span> or drop them here</span>
+      <span class="small" id="zip-hint">The zip, plus up to 7 screenshots (png or jpg) · 20 MB in all</span>
+      <input id="zip" name="attachment" type="file" multiple accept=".zip,.png,.jpg,.jpeg" aria-labelledby="zip-label" aria-describedby="zip-hint">
     </div>
+    <ul class="picked-list" id="picked-list" hidden></ul>
   </div>
 
   <div class="grid2">

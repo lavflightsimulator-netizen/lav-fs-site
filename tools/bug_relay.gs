@@ -2,7 +2,8 @@
 // attached zip or screenshot, to the Google account that owns the script.
 // Free, no card, no domain. Setup steps are in README.md ("Bug reports: own relay").
 
-var MAX_FILE_BYTES = 10 * 1024 * 1024;   // same limit the page checks
+var MAX_TOTAL_BYTES = 20 * 1024 * 1024;  // all attachments together, same limit the page checks
+var MAX_FILES = 8;
 var MAX_PER_DAY = 60;                    // stops a flood from using up the mail quota
 var ALLOWED = /\.(zip|png|jpe?g)$/i;
 
@@ -37,13 +38,18 @@ function doPost(e) {
     var em = String(f.email || '');
     if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) mail.replyTo = em;
 
-    if (d.file && d.file.data) {
-      var name = String(d.file.name || 'attachment').replace(/[^\w.\- ]/g, '_');
+    var list = d.files || (d.file ? [d.file] : []);
+    if (list.length > MAX_FILES) return out({ ok: false, error: 'too many files' });
+    var blobs = [], total = 0;
+    for (var i = 0; i < list.length; i++) {
+      var name = String(list[i].name || 'attachment').replace(/[^\w.\- ]/g, '_');
       if (!ALLOWED.test(name)) return out({ ok: false, error: 'file type' });
-      var bytes = Utilities.base64Decode(d.file.data);
-      if (bytes.length > MAX_FILE_BYTES) return out({ ok: false, error: 'file size' });
-      mail.attachments = [Utilities.newBlob(bytes, 'application/octet-stream', name)];
+      var bytes = Utilities.base64Decode(list[i].data || '');
+      total += bytes.length;
+      if (total > MAX_TOTAL_BYTES) return out({ ok: false, error: 'file size' });
+      blobs.push(Utilities.newBlob(bytes, 'application/octet-stream', name));
     }
+    if (blobs.length) mail.attachments = blobs;
     MailApp.sendEmail(mail);
     return out({ ok: true });
   } catch (err) {

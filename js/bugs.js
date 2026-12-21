@@ -7,24 +7,57 @@
   var drop = document.getElementById('drop');
   var text = document.getElementById('drop-text');
   var msg = document.getElementById('form-msg');
-  var MAX = 10 * 1024 * 1024; // the form service's limit per submission
+  var MAX = 20 * 1024 * 1024; // total size of everything attached
+  var MAX_FILES = 8;
+  var OK = /\.(zip|png|jpe?g)$/i;
   var original = text.innerHTML;
+  var files = [];
+  var list = document.getElementById('picked-list');
 
   function say(s) { msg.textContent = s; msg.hidden = !s; }
+  function total() { return files.reduce(function (n, f) { return n + f.size; }, 0); }
 
   function show() {
-    var f = input.files && input.files[0];
-    if (!f) { text.innerHTML = original; return; }
-    var mb = (f.size / 1048576).toFixed(1);
+    list.innerHTML = '';
+    list.hidden = !files.length;
+    files.forEach(function (f, i) {
+      var li = document.createElement('li');
+      var s = document.createElement('span');
+      s.className = 'picked';
+      s.textContent = f.name + ' (' + (f.size / 1048576).toFixed(1) + ' MB)';
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'rm';
+      x.textContent = 'Remove';
+      x.setAttribute('aria-label', 'Remove ' + f.name);
+      x.addEventListener('click', function () { files.splice(i, 1); show(); });
+      li.appendChild(s);
+      li.appendChild(x);
+      list.appendChild(li);
+    });
+    if (!files.length) { text.innerHTML = original; say(''); return; }
     text.innerHTML = '';
     var b = document.createElement('span');
     b.className = 'picked';
-    b.textContent = f.name + ' (' + mb + ' MB)';
+    b.textContent = files.length + (files.length === 1 ? ' file' : ' files') + ' · ' + (total() / 1048576).toFixed(1) + ' MB';
     text.appendChild(b);
-    text.appendChild(document.createTextNode(' · choose another'));
-    say(f.size > MAX ? 'That file is ' + mb + ' MB; the limit is 10 MB. Leave the screenshots out of the zip, or send one screenshot instead.' : '');
+    text.appendChild(document.createTextNode(' · add more'));
+    say(total() > MAX ? 'That is ' + (total() / 1048576).toFixed(1) + ' MB; the limit is 20 MB in all. Remove a screenshot or leave the big ones out.' : '');
   }
-  input.addEventListener('change', show);
+
+  function add(list2) {
+    var skipped = 0;
+    Array.prototype.forEach.call(list2, function (f) {
+      var dup = files.some(function (g) { return g.name === f.name && g.size === f.size; });
+      if (dup) return;
+      if (!OK.test(f.name) || files.length >= MAX_FILES) { skipped++; return; }
+      files.push(f);
+    });
+    show();
+    if (skipped) say('Only a zip, png or jpg can be attached, and up to ' + MAX_FILES + ' files. ' + skipped + ' not added.');
+  }
+
+  input.addEventListener('change', function () { add(input.files); input.value = ''; });
 
   ['dragenter', 'dragover'].forEach(function (ev) {
     drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); });
@@ -35,14 +68,12 @@
   drop.addEventListener('drop', function (e) {
     e.preventDefault();
     if (e.dataTransfer && e.dataTransfer.files.length) {
-      try { input.files = e.dataTransfer.files; } catch (err) { /* older browsers: use the picker */ }
-      show();
+      add(e.dataTransfer.files);
     }
   });
 
   form.addEventListener('submit', function (e) {
-    var f = input.files && input.files[0];
-    if (f && f.size > MAX) { e.preventDefault(); show(); input.focus(); return; }
+    if (total() > MAX) { e.preventDefault(); show(); input.focus(); return; }
     if (form.action.indexOf('REPLACE-WITH') !== -1) {
       e.preventDefault();
       say('Bug reports are not switched on yet. Please try again soon.');
@@ -71,9 +102,8 @@
         throw new Error('failed');
       }
     }
-    function readFile(file) {
+    function readOne(file) {
       return new Promise(function (ok, no) {
-        if (!file) { ok(null); return; }
         var r = new FileReader();
         r.onload = function () {
           var s = String(r.result);
@@ -86,7 +116,7 @@
 
     var sending;
     if (relay) {
-      sending = readFile(f).then(function (file) {
+      sending = Promise.all(files.map(readOne)).then(function (list) {
         var fields = {};
         new FormData(form).forEach(function (v, k) {
           if (typeof v === 'string' && k.charAt(0) !== '_') fields[k] = v;
@@ -94,7 +124,7 @@
         });
         return fetch(relay, {
           method: 'POST',
-          body: JSON.stringify({ fields: fields, file: file }),
+          body: JSON.stringify({ fields: fields, files: list }),
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           signal: ctl ? ctl.signal : undefined
         });
@@ -102,7 +132,12 @@
     } else {
       sending = fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
         method: 'POST',
-        body: new FormData(form),
+        body: (function () {
+          var fd = new FormData(form);
+          fd.delete('attachment');
+          files.forEach(function (f) { fd.append('attachment', f); });
+          return fd;
+        })(),
         headers: { Accept: 'application/json' },
         signal: ctl ? ctl.signal : undefined
       });
