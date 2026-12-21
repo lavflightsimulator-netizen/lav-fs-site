@@ -76,7 +76,12 @@
       clearTimeout(timer);
       btn.disabled = false;
       btn.textContent = label;
-      say('The report did not go through. Check your connection and press Send again.');
+      say('The report did not go through. Press Send again in a minute, or email it to ');
+      var a = document.createElement('a');
+      a.href = 'mailto:lavflightsimulator@gmail.com?subject=' + encodeURIComponent('LFS 1.0.0 bug report');
+      a.textContent = 'lavflightsimulator@gmail.com';
+      msg.appendChild(a);
+      msg.appendChild(document.createTextNode(' with the zip attached.'));
     });
   });
 })();
