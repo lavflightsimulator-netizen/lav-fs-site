@@ -179,6 +179,69 @@
     dlg.addEventListener('close', function () { if (opener) opener.focus(); });
   }
 
+  // ---- Liveries: each card's list opens as a viewer ----------------------
+  var paints = $$('.paints');
+  if (paints.length && typeof HTMLDialogElement === 'function') {
+    var pv = doc.createElement('dialog');
+    pv.className = 'viewer paint-view';
+    pv.setAttribute('aria-labelledby', 'paint-title');
+    pv.innerHTML = '<div class="paint-top"><h2 id="paint-title"></h2>' +
+      '<button type="button" class="vbtn" data-close aria-label="Close">' + svg('<path d="M6 6l12 12M18 6 6 18"/>') + '</button></div>' +
+      '<img class="paint-big" alt="">' +
+      '<div class="paint-cap"><div aria-live="polite"><b></b><span></span></div>' +
+      '<button type="button" class="vbtn" data-go="-1" aria-label="Previous livery">' + svg('<path d="m15 6-6 6 6 6"/>') + '</button>' +
+      '<button type="button" class="vbtn" data-go="1" aria-label="Next livery">' + svg('<path d="m9 6 6 6-6 6"/>') + '</button></div>' +
+      '<div class="paint-row" role="group" aria-label="Liveries"></div>';
+    doc.body.appendChild(pv);
+    var pBig = $('.paint-big', pv), pRow = $('.paint-row', pv), pAt = 0, pList = [], pFrom = null;
+    var wear = function (i) {
+      pAt = (i + pList.length) % pList.length;
+      var li = pList[pAt], im = $('img', li);
+      pBig.src = im.getAttribute('src');
+      pBig.alt = im.alt;
+      $('.paint-cap b', pv).textContent = $('b', li).textContent;
+      $('.paint-cap span', pv).textContent = $('span', li).textContent;
+      $$('.paint-pick', pRow).forEach(function (b, k) { b.setAttribute('aria-pressed', k === pAt ? 'true' : 'false'); });
+    };
+    paints.forEach(function (d) {
+      var card = d.closest('.plane'), sum = $('summary', d);
+      sum.setAttribute('role', 'button');
+      sum.setAttribute('aria-haspopup', 'dialog');
+      sum.addEventListener('click', function (e) {
+        e.preventDefault();
+        pFrom = sum;
+        pList = $$('li', d);
+        $('#paint-title').textContent = $('.name', card).textContent;
+        pRow.textContent = '';
+        pList.forEach(function (li, i) {
+          var b = doc.createElement('button');
+          b.type = 'button';
+          b.className = 'paint-pick';
+          var t = doc.createElement('img');
+          t.src = $('img', li).getAttribute('src');
+          t.alt = '';
+          b.appendChild(t);
+          b.appendChild(doc.createTextNode($('b', li).textContent));
+          b.addEventListener('click', function () { wear(i); });
+          pRow.appendChild(b);
+        });
+        wear(0);
+        pv.showModal();
+        pv.scrollTop = 0;
+      });
+    });
+    pv.addEventListener('click', function (e) {
+      var go = e.target.closest('[data-go]');
+      if (go) { wear(pAt + (+go.getAttribute('data-go'))); return; }
+      if (e.target.closest('[data-close]') || e.target === pv) pv.close();
+    });
+    pv.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); wear(pAt + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); wear(pAt - 1); }
+    });
+    pv.addEventListener('close', function () { if (pFrom) pFrom.focus(); });
+  }
+
   // ---- Aircraft page filters ---------------------------------------------
   var filters = $('.filters');
   if (filters) {

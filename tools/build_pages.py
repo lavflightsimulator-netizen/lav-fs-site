@@ -124,6 +124,96 @@ GROUPS = [
     ]),
 ]
 
+# The paints each aircraft can wear: (picture id, name, one plain line). 'stock'
+# comes first and is what the aircraft wears out of the box. The pictures are
+# img/liveries/<aircraft>-<id>.webp; tools/livery_pictures.py makes them.
+# Left out on purpose: the J-35's, whose canopy is being fixed.
+LIVERIES = {
+    'f16': [('stock', 'USAF grey', 'Two-tone air superiority grey.'),
+            ('thunderbirds', 'Thunderbirds', 'The U.S. Air Force display team.'),
+            ('solo-turk', 'Solo Türk', "The Turkish Air Force display team's black and gold falcon."),
+            ('tiger-meet', 'Belgian Tiger', '65 years of 31 Tiger Squadron, Belgian Air Component.'),
+            ('aggressor', 'Aggressor', "The 64th Aggressor Squadron's Arctic scheme."),
+            ('iaf', 'Israeli Air Force', "The F-16I Sufa's desert colours."),
+            ('desert', 'Desert', 'Three-tone adversary camouflage.')],
+    'f18': [('stock', 'U.S. Navy', 'Tactical grey.'),
+            ('blue-angels', 'Blue Angels', 'The U.S. Navy display team.'),
+            ('jolly-rogers', 'Jolly Rogers', "VFA-103, the air wing commander's jet."),
+            ('black-aces', 'Black Aces', "VFA-41, the air wing commander's jet.")],
+    'f22': [('stock', 'U.S. Air Force', 'Raptor grey, as delivered.'),
+            ('hawaii', 'Hawaii', 'The HH tail of Joint Base Pearl Harbor-Hickam.'),
+            ('thunderbirds', 'Thunderbirds', "The display team's colours on a Raptor: a what-if, not a real jet.")],
+    'f35': [('stock', 'U.S. Air Force', 'Low-visibility grey.'),
+            ('aggressor', '65th Aggressors', '65th Aggressor Squadron, Nellis.'),
+            ('raaf', 'Royal Australian Air Force', 'Grey kangaroo roundels.'),
+            ('iaf', 'Israeli Air Force', 'The F-35I Adir, with low-visibility roundels.')],
+    'f35b': [('stock', 'U.S. Marine Corps', 'Low-visibility grey.'),
+             ('hawks', 'VMFA-533 Hawks', "U.S. Marine Corps, the air group commander's jet."),
+             ('raf', 'Royal Air Force', 'Low-visibility roundels.'),
+             ('italian-navy', 'Italian Navy', "Marina Militare, with the navy's anchor on the nose.")],
+    'j10': [('stock', 'Standard paint', 'Air force grey.'),
+            ('august-1st', 'August 1st', "The Chinese air force display team's blue, red and white.")],
+    'j20': [('stock', 'Standard paint', 'Air force grey.'),
+            ('prototype-2001', 'Prototype 2001', 'The first J-20 as it flew in January 2011.')],
+    'su35': [('stock', 'Standard paint', 'Air force colours.'),
+             ('russian-knights', 'Russian Knights', 'The Russian Knights display team.'),
+             ('prototype-901', 'Prototype 901', 'The first Su-35, in sand, brown and green.')],
+    'su57': [('stock', 'Grey splinter', "The prototypes' angular greys."),
+             ('digital', 'Digital', 'Pixel camouflage, as worn by prototype 054.')],
+    'a10': [('stock', 'USAF grey', 'Two-tone low-visibility grey.'),
+            ('blacksnake', 'Blacksnake', '122nd Fighter Wing, Indiana Air National Guard.'),
+            ('desert', 'Desert', "Tan, cream and brown, with a shark's mouth."),
+            ('euro1', 'European One', 'The dark green Cold War camouflage of the 1980s.')],
+    'su25': [('stock', 'Standard paint', 'Air force colours.'),
+             ('czech-1002', 'Czech Air Force', "Su-25K 1002, with a tricolour fin and a shark's mouth."),
+             ('soviet-1989', 'Soviet Air Force', 'Brown and green, as shown in Paris in 1989.'),
+             ('ukraine-digital', 'Ukrainian Air Force', 'Grey digital camouflage.')],
+    'b1': [('stock', 'Standard paint', 'Air force grey.'),
+           ('strategic-1985', 'Strategic camouflage', 'Green and greys, as delivered in 1985.'),
+           ('prototype-1974', 'B-1A prototype', 'The first B-1A, in white, 1974.')],
+    'tu160': [('stock', 'Standard paint', 'Bomber white.'),
+              ('ukraine-26', 'Ukrainian Air Force', 'Number 26, as kept at the Poltava museum.')],
+    'tu22': [('stock', 'Standard paint', 'Air force grey.'),
+             ('ukraine-80', 'Ukrainian Air Force', 'Number 80, as kept at the Poltava museum.')],
+    'a320': [('stock', 'LAV Air', "The game's own airline."),
+             ('clementine', 'Clementine', 'A cheerful budget airline. Invented for the game.'),
+             ('zingo', 'Zingo', 'A loud low-cost airline. Invented for the game.'),
+             ('kinneret', 'Kinneret', 'A holiday airline named for the lake. Invented for the game.'),
+             ('bussard-retro', 'Bussard retro', "An invented airline's 1960s colours.")],
+    'a350': [('stock', 'LAV Air', "The game's own airline."),
+             ('carbon', 'Carbon test aircraft', 'White ahead, woven carbon behind.'),
+             ('dhow', 'Dhow Airways', 'A long-haul airline. Invented for the game.'),
+             ('vanda', 'Vanda Airlines', 'Named for its orchid. Invented for the game.')],
+    'concorde': [('stock', 'Air Lutèce', 'Named for Roman Paris. Invented for the game.'),
+                 ('albion', 'Albion Airways', 'A rose on navy. Invented for the game.'),
+                 ('mach-cola', 'Mach Cola', 'A drink with its own Concorde. Invented for the game.')],
+    'pa28': [('stock', 'Cadet maroon', 'Maroon with gold pinstripes.'),
+             ('school', 'Flight school', "Blue and yellow, the school's trainers."),
+             ('factory', 'Factory stripes', '1970s Piper navy and maroon.'),
+             ('red-warrior', 'Red Warrior', '1980s Piper red over white.')],
+    'sr71': [('stock', 'Standard paint', 'Blackbird black.'),
+             ('nasa-844', 'NASA 844', 'Flown by NASA from 1991 to 1999.')],
+}
+# Photograph credits that belong to a paint left out above.
+NOT_ON_SITE = ('J-35 ',)
+
+
+def paints(aid, name):
+    """The card's list of paints. It opens in place; site.js turns it into a viewer."""
+    rows = LIVERIES.get(aid)
+    if not rows:
+        return ''
+    out = [f'<details class="paints"><summary>{len(rows)} liveries<span class="sr-only"> for the {html.escape(name)}</span></summary><ul role="list">']
+    for lid, lname, line in rows:
+        src = f'img/liveries/{aid}-{lid}.webp'
+        from PIL import Image
+        w, h = Image.open(os.path.join(SITE, src)).size
+        out.append(f'<li><img src="{src}" width="{w}" height="{h}" loading="lazy" alt="{html.escape(name)} in {html.escape(lname)}">'
+                   f'<b>{html.escape(lname)}</b><span>{html.escape(line)}</span></li>')
+    out.append('</ul></details>')
+    return ''.join(out)
+
+
 LOGO_H = {}
 
 
@@ -150,6 +240,7 @@ def aircraft_page():
   <p class="eyebrow amber" style="margin:0">The hangar</p>
   <h1>All 21 aircraft</h1>
   <p>Each one has its own flight model. {words.get(len(clickable), len(clickable))} have a cockpit you can click, switch by switch, and the {view_names} have a cockpit view with a head-up display.</p>
+  <p class="paints-note">Pick a plane's liveries to see its other paints. They come with the full game: the test build flies every aircraft in its standard paint.</p>
 </div>
 <div class="wrap" style="padding-bottom:96px">
 <div class="filters" role="group" aria-label="Show aircraft" hidden>
@@ -177,7 +268,7 @@ def aircraft_page():
                 badges = f'<div class="badges">{badges}</div>'
             ck = f' data-cockpit="{cockpit}"' if cockpit else ''
             out.append(f'    <li class="plane"{ck}><img src="img/aircraft/{aid}.webp" width="{w}" height="{h}" loading="lazy" alt="{html.escape(alt)}">'
-                       f'<div class="name">{html.escape(name)}</div><div class="role">{html.escape(what)}</div>{badges}</li>\n')
+                       f'<div class="name">{html.escape(name)}</div><div class="role">{html.escape(what)}</div>{badges}{paints(aid, name)}</li>\n')
         out.append('  </ul>\n</section>\n')
     out.append('</div>\n</main>\n')
     out.append(FOOT)
@@ -302,6 +393,8 @@ def credits_page():
         elif kind == 'p':
             body.append(f'<p>{inline(val)}</p>')
         elif kind == 'table':
+            if section == 'Livery photographs':
+                val = [r for r in val if not r[0].startswith(NOT_ON_SITE)]
             hdr = [h.lower() for h in val[0]]
             if 'author' in hdr and 'source link' in hdr:
                 body.append(model_table(val, f'{section} models, their authors, sources and licences'))

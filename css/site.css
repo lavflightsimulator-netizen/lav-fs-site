@@ -345,6 +345,32 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .plane img{transition:transform .6s cubic-bezier(.3,.6,.2,1)}
 .plane:hover img{transform:translate(6%,-10%) rotate(-5deg) scale(1.05)}
 
+/* Liveries: a button on each card, a viewer on top of the page. Without the
+   script the list simply opens inside the card. */
+.page-head .paints-note{color:var(--dim);font-size:17px}
+.paints{position:relative;margin-top:auto;padding-top:14px}
+.paints summary{display:inline-flex;align-items:center;gap:8px;list-style:none;cursor:pointer;font-weight:600;font-size:15px;color:var(--link);border:1px solid rgba(169,184,255,.4);border-radius:999px;padding:6px 14px;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.paints summary::-webkit-details-marker{display:none}
+.paints summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.paints summary:hover{background:rgba(123,147,255,.14);border-color:var(--accent);color:#fff}
+.paints ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:16px}
+.paints li b,.paints li span{display:block}
+.paints li span{color:var(--dim);font-size:15px}
+.plane .paints img,.plane:hover .paints img{height:auto;transform:none}
+.viewer.paint-view{width:min(960px,94vw);background:var(--panel);overflow:auto}
+.paint-top{display:flex;align-items:center;gap:12px;padding:16px 16px 0 24px}
+.paint-top h2{flex:1;font-size:22px}
+.paint-view .paint-big{display:block;width:100%;height:min(46vh,380px);padding:12px 32px;object-fit:contain;background:radial-gradient(60% 75% at 50% 55%,#59617c,transparent)}
+.paint-cap{display:flex;align-items:center;gap:12px;padding:4px 24px 18px}
+.paint-cap div{flex:1;min-width:0}
+.paint-cap b{display:block;font-size:20px}
+.paint-cap span{color:var(--body);font-size:16px}
+.paint-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;padding:16px 24px 24px;border-top:1px solid var(--line);background:var(--deep)}
+.paint-pick{font:inherit;font-size:14px;line-height:1.25;color:var(--soft);background:#3a3e50;border:2px solid transparent;border-radius:10px;padding:8px;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.paint-view .paint-pick img{width:100%;height:52px;object-fit:contain;background:none;margin-bottom:6px}
+.paint-pick:hover{background:#474c62;color:#fff}
+.paint-pick[aria-pressed="true"]{border-color:var(--accent);color:#fff}
+
 /* Aircraft page filters */
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 40px}
 .filters[hidden]{display:none}
@@ -400,6 +426,11 @@ html{scroll-padding-top:96px}
   .dock .nav .brand img{height:34px}
   .to-top{right:14px;bottom:14px;width:44px;height:44px}
   .viewer figcaption span{display:none}
+  .paints summary{font-size:14px;padding:9px 12px}
+  .paint-view .paint-big{height:34vh;padding:8px 14px}
+  .paint-top{padding:12px 12px 0 16px}
+  .paint-cap{padding:4px 16px 14px}
+  .paint-row{grid-template-columns:repeat(2,1fr);padding:12px 16px 16px}
 }
 
 @media (prefers-reduced-motion:reduce){
